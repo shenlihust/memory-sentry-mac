@@ -1,0 +1,17 @@
+[package]
+name = "memory-sentry"
+version = "0.2.7"
+edition = "2024"
+description = "一个低内存占用的原生 macOS 内存监控工具"
+license = "MIT"
+
+[lib]
+name = "memory_sentry"
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
